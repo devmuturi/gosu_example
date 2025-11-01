@@ -1,3 +1,4 @@
+# Player class represents the player's ship in the game.
 class Player
   def initialize
     @image = Gosu::Image.new("media/starfighter.bmp")
@@ -35,5 +36,11 @@ class Player
 
   def draw
     @image.draw_rot(@x, @y, 1, @angle)
+  end
+
+  attr_reader :score
+
+  def collect_stars(stars)
+    stars.reject! { |star| Gosu.distance(@x, @y, star.x, star.y) < 35 }
   end
 end
