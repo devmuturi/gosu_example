@@ -4,6 +4,8 @@ class Tutorial < Gosu::Window
   def initialize
     super(640, 480)
     self.caption = "Tutorial Game"
+
+    @background_image = Gosu::Image.new("media/40029.jpg", tileable: false)
   end
 
   def update
@@ -12,6 +14,7 @@ class Tutorial < Gosu::Window
 
   def draw
     # should contain code to redraw the whole scene, but no game logic
+    @background_image.draw(0, 0, 0)
   end
 end
 
