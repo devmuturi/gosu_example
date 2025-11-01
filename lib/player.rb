@@ -1,5 +1,5 @@
 class Player
-  def initalize
+  def initialize
     @image = Gosu::Image.new("media/starfighter.bmp")
     @x = @y = @vel_x = @vel_y = @angle = 0.0
     @score = 0
