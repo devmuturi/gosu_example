@@ -1,7 +1,10 @@
 # Player class represents the player's ship in the game.
 class Player
+  attr_reader :score
+
   def initialize
     @image = Gosu::Image.new("media/starfighter.bmp")
+    @beep = Gosu::Sample.new("media/beep.wav")
     @x = @y = @vel_x = @vel_y = @angle = 0.0
     @score = 0
   end
@@ -38,9 +41,15 @@ class Player
     @image.draw_rot(@x, @y, 1, @angle)
   end
 
-  attr_reader :score
-
   def collect_stars(stars)
-    stars.reject! { |star| Gosu.distance(@x, @y, star.x, star.y) < 35 }
+    stars.reject! do |star|
+      if Gosu.distance(@x, @y, star.x, star.y) < 35
+        @score += 10
+        @beep.play
+        true
+      else
+        false
+      end
+    end
   end
 end
